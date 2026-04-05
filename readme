@@ -1,0 +1,33 @@
+* Bài 2 này là nâng cấp hơn của bài 1, dựa vào bài 1 nhưng thêm nhiều yêu cầu mới
+
+Bài tập 2: Xây dựng User Management API (Nâng cao)
+1. Yêu cầu về Công nghệ (Stack)
+Framework: Tiếp tục dùng Fiber.
+
+Database: MySQL (Docker).
+
+ORM: Chuyển từ database/sql sang GORM (để trải nghiệm sự tiện lợi).
+
+Cấu hình: Sử dụng Environment Variables (Biến môi trường) thay vì ghi cứng thông tin DB vào code.
+
+Công cụ hỗ trợ: Cài đặt Air để tự động reload code khi có thay đổi.
+
+2. Các tính năng cần thực hiện
+Auto Migration: Khi App chạy, GORM phải tự tạo bảng users trong MySQL mà bạn không cần mở phpMyAdmin để gõ SQL.
+
+API Get All Users: Tạo route GET /users để lấy danh sách toàn bộ người dùng dưới dạng JSON.
+
+API Get User by ID: Tạo route GET /user/:id để lấy thông tin chi tiết một người dùng cụ thể.
+
+API Create User (Update): Giữ nguyên logic bài 1 nhưng dùng GORM để lưu.
+
+3. Yêu cầu về Cấu trúc (Refactoring)
+Bạn cần tổ chức lại code theo cấu trúc chuyên nghiệp hơn:
+
+config/: Chứa code đọc biến môi trường từ Docker.
+
+database/: Chứa code khởi tạo GORM.
+
+models/: Định nghĩa Struct cho GORM (có thêm các trường CreatedAt, UpdatedAt tự động).
+
+handlers/: Chia các hàm xử lý Route (như GetUser, CreateUser) ra các file riêng thay vì dồn hết vào main.go.
