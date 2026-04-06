@@ -5,6 +5,8 @@ services:
       dockerfile: Dockerfile
     container_name: golang_app_bai_2  
     restart: always
+    env_file:
+      - .env
     working_dir: /app
     volumes:
       - .:/app
@@ -17,11 +19,8 @@ services:
     image: mysql:9.6
     container_name: mysql_db_bai_2
     restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: mydatabase
-      MYSQL_USER: user
-      MYSQL_PASSWORD: userpassword
+    env_file:
+      - .env
     ports:
       - "3306:3306"
     volumes:
